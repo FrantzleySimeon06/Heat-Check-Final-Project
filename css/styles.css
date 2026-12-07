@@ -1,0 +1,288 @@
+/*
+  File:        styles.css
+  Project:     Heat Check: Miami Heat 2026-27 (unofficial fan information site)
+  Author:      Frantzley Simeon
+  Date:        December 6, 2026
+  Course:      COP3835 - Designing Web Pages
+  Description: Single external stylesheet for every page. Mobile-first layout,
+               media queries at 700px and 1000px, CSS-only hamburger menu and
+               dropdown menus. All formatting for the site is done here.
+*/
+
+:root {
+  --black: #111111;
+  --red: #98002e;
+  --gold: #f9a01b;
+  --paper: #f4f4f4;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --muted: #555555;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--text);
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+img, video { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--red); }
+a:hover, a:focus { color: var(--black); }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; }
+
+/* ---------- Header and navigation ---------- */
+.site-header { background-color: var(--black); color: #ffffff; }
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #ffffff; }
+.brand img { width: 52px; height: 52px; }
+.brand-name { font-size: 1.5rem; font-weight: 700; display: block; line-height: 1.1; }
+.brand-tag { font-size: 0.85rem; color: #dddddd; display: block; }
+
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.nav-button {
+  background-color: var(--red);
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.nav-toggle:focus-visible + .nav-button { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.main-nav { display: none; width: 100%; margin-top: 0.75rem; }
+.nav-toggle:checked ~ .main-nav { display: block; }
+
+.main-nav ul { list-style: none; margin: 0; padding: 0; }
+.main-nav a {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-top: 1px solid #333333;
+}
+.main-nav a:hover, .main-nav a:focus { background-color: var(--red); color: #ffffff; }
+.main-nav a.current { border-bottom: 3px solid var(--gold); color: var(--gold); }
+.main-nav ul ul a { padding-left: 1.75rem; font-size: 0.95rem; background-color: #1c1c1c; }
+
+/* ---------- Layout ---------- */
+.page { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+
+.breadcrumb { font-size: 0.9rem; margin: 0 0 1rem; color: var(--muted); }
+.breadcrumb a { color: var(--red); }
+
+.card {
+  background-color: var(--card);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  border-left: 5px solid var(--red);
+}
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+.updated { font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background-color: var(--red);
+  color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.hero-text { padding: 1.25rem; }
+.hero h1 { font-size: 2rem; }
+.hero p { margin: 0 0 1rem; }
+
+.button {
+  display: inline-block;
+  background-color: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.7rem 1.25rem;
+  border-radius: 4px;
+  border: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.button:hover, .button:focus { background-color: #ffffff; color: var(--black); }
+
+/* ---------- Player cards ---------- */
+.player-card {
+  background-color: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #dddddd;
+}
+.player-card.linked { border-color: var(--red); }
+.player-card img { width: 100%; background-color: var(--black); }
+.player-card .info { padding: 0.75rem 1rem; }
+.player-card h3 { margin-bottom: 0.1rem; }
+.player-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.player-card a { text-decoration: none; }
+.player-card.linked h3 a { color: var(--red); }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background-color: var(--card); }
+caption { text-align: left; font-weight: 700; padding: 0.5rem 0; }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #dddddd; }
+thead th { background-color: var(--black); color: #ffffff; }
+tbody tr:nth-child(even) { background-color: #f0f0f0; }
+
+/* ---------- Profile pages ---------- */
+.stats { display: flex; gap: 0.75rem; margin: 1rem 0; }
+.stat {
+  flex: 1;
+  background-color: var(--black);
+  color: #ffffff;
+  text-align: center;
+  padding: 0.75rem 0.25rem;
+  border-radius: 8px;
+}
+.stat strong { display: block; font-size: 1.6rem; color: var(--gold); }
+
+.sidebar { background-color: var(--black); color: #ffffff; border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1rem; }
+.sidebar h2 { color: var(--gold); }
+.sidebar dl { margin: 0; }
+.sidebar dt { font-size: 0.85rem; color: #cccccc; }
+.sidebar dd { margin: 0 0 0.6rem; font-weight: 700; }
+
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-top: 1.5rem; }
+
+/* ---------- Forms ---------- */
+form fieldset { border: 2px solid #cccccc; border-radius: 8px; margin: 0 0 1rem; padding: 0.75rem 1rem; background-color: var(--card); }
+legend { font-weight: 700; padding: 0 0.4rem; }
+label { display: block; font-weight: 600; margin-top: 0.6rem; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.6rem;
+  border: 2px solid #888888;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+input:invalid:not(:placeholder-shown) { border-color: var(--red); }
+.choice { font-weight: 400; display: flex; gap: 0.5rem; align-items: center; margin-top: 0.4rem; }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 0; }
+
+/* ---------- Video and gallery ---------- */
+video { width: 100%; background-color: #000000; border-radius: 8px; }
+figure { margin: 0; background-color: var(--card); border-radius: 8px; overflow: hidden; border: 2px solid #dddddd; }
+figure img { width: 100%; }
+figure.video-card { max-width: 800px; margin: 0 0 1.5rem; }
+figure.video-card video { border-radius: 0; aspect-ratio: 16 / 9; }
+figcaption { padding: 0.6rem 0.9rem; font-size: 0.9rem; color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.site-footer { background-color: var(--black); color: #dddddd; margin-top: 2rem; }
+.footer-inner { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem; font-size: 0.9rem; }
+.site-footer ul { list-style: none; margin: 0.5rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.site-footer a { color: var(--gold); }
+.site-footer a:hover, .site-footer a:focus { color: #ffffff; }
+.site-footer p { margin: 0.25rem 0; }
+
+/* ---------- Tablet ---------- */
+@media (min-width: 700px) {
+  .grid.two, .grid.three, .grid.five { grid-template-columns: repeat(2, 1fr); }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .profile { display: grid; grid-template-columns: 1fr 280px; gap: 1.5rem; align-items: start; }
+  .sidebar { margin-top: 0; }
+  h1 { font-size: 2.3rem; }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1000px) {
+  .nav-button { display: none; }
+  .main-nav { display: block; width: auto; margin-top: 0; }
+  .main-nav > ul { display: flex; gap: 0.25rem; }
+  .main-nav > ul > li { position: relative; }
+  .main-nav a { border-top: 0; padding: 0.75rem 1rem; border-radius: 4px; }
+  .main-nav a.current { border-bottom: 3px solid var(--gold); border-radius: 4px 4px 0 0; }
+  .main-nav ul ul {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    min-width: 220px;
+    background-color: var(--black);
+    border: 1px solid #333333;
+    z-index: 10;
+  }
+  .main-nav li:hover > ul, .main-nav li:focus-within > ul { display: block; }
+  .main-nav ul ul a { padding-left: 1rem; }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+  .grid.five { grid-template-columns: repeat(5, 1fr); }
+}
+
+@media print {
+  .site-header, .site-footer { display: none; }
+  body { background-color: #ffffff; }
+}
+
+/* ---------- Image sizing helpers ---------- */
+.portrait { max-width: 320px; }
+.narrow { max-width: 600px; }
+
+/* ---------- Official images and extra bits ---------- */
+.player-card img, figure img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; background-color: var(--black); }
+.player-card .meta { font-weight: 700; color: var(--red); margin-bottom: 0.4rem; }
+.portrait img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; background-color: var(--black); border-radius: 8px; }
+.portrait { max-width: 520px; }
+td.win { color: #0b6b2f; font-weight: 700; }
+td.loss { color: var(--red); font-weight: 700; }
+dl dt { font-weight: 700; margin-top: 0.5rem; }
+dl dd { margin: 0 0 0.25rem; }
+.brand img { background-color: transparent; }
+
+/* ---------- Hero logo ---------- */
+.hero-logo { background-color: var(--black); display: flex; align-items: center; justify-content: center; padding: 1.5rem; min-height: 100%; }
+.hero-logo img { width: 220px; max-width: 70%; height: auto; }
+
+/* ---------- News articles ---------- */
+.news { max-width: 760px; }
+.kicker { font-weight: 700; color: var(--red); margin: 0 0 0.25rem; }
+.news h1 { margin-bottom: 0.25rem; }
+.deck { font-size: 1.15rem; color: var(--muted); margin: 0 0 0.5rem; }
+.byline { font-size: 0.9rem; color: var(--muted); border-bottom: 2px solid var(--red); padding-bottom: 0.75rem; margin: 0 0 1rem; }
+.news figure { margin: 0 0 1.25rem; }
+.news p { font-size: 1.05rem; line-height: 1.7; }
+figure.headshot { max-width: 420px; margin: 0 0 1.25rem; }
+.card img { aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 0.5rem; border-radius: 4px; }
+
+/* ---------- Long dropdown menus ---------- */
+@media (min-width: 1000px) {
+  .main-nav ul ul { max-height: 70vh; overflow-y: auto; }
+}
